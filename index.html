@@ -1,60 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- FIXME: Replace the display name here and in the heading below. -->
-    <title>Your Display Name's Portfolio</title>
-    <link rel="stylesheet" href="./style/hero.css" />
-    <link rel="stylesheet" href="./style/main.css" />
-  </head>
-  <body>
-    <header class="hero">
-      <h1>Your Display Name's Portfolio</h1>
-      <a href="#projects">View projects</a>
-    </header>
-    <main>
-      <section class="info" id="about-me">
-        <div class="about-me">
-          <h2>About Me</h2>
-          <p>FIXME — Introduce yourself and share what you like to design.</p>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- FIXME: Replace the display name here and in the heading below. -->
+  <title>Your Display Name's Portfolio</title>
+  <script>
+    /* The cinematic motion is opt-in. It is skipped for visitors who prefer
+       reduced motion, and dropped again if scripts/main.js has not started
+       within 3 seconds, so the page can never get stuck hidden. */
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('motion');
+      setTimeout(function () {
+        if (!d.classList.contains('ready')) d.classList.remove('motion');
+      }, 3000);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./style/hero.css" />
+  <link rel="stylesheet" href="./style/main.css" />
+</head>
+
+<body>
+  <header class="hero">
+    <!-- FIXME: Put your photo at images/hero.jpg. It is shown in grayscale with grain automatically. -->
+    <div class="hero-photo" style="background-image: url('images/hero.jpg')" aria-hidden="true"></div>
+    <!-- FIXME: Swap this label for your location or role. -->
+    <p class="eyebrow">Design portfolio</p>
+    <h1>Your Display Name's Portfolio</h1>
+    <a href="#projects">View projects</a>
+  </header>
+  <main>
+    <section class="info" id="about-me">
+      <div class="about-me">
+        <h2>About Me</h2>
+        <p>FIXME — Introduce yourself and share what you like to design.</p>
+      </div>
+      <!-- FIXME: Put your photo at images/about.jpg, write real alt text in aria-label, and delete data-placeholder. -->
+      <div class="plate-img" data-placeholder="images/about.jpg" role="img" aria-label="FIXME — describe this photo">
+        <span class="photo" style="background-image: url('images/about.jpg')"></span>
+      </div>
+    </section>
+    <nav id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul>
+        <li><a href="#cyoa">Choose Your Own Adventure</a></li>
+        <li><a href="#recipe">Recipe</a></li>
+        <li><a href="#bc">Business Card</a></li>
+        <li><a href="#imitation">Imitation</a></li>
+        <li><a href="#zen-garden">CSS Zen Garden</a></li>
+      </ul>
+    </nav>
+    <section class="project" id="cyoa">
+      <!-- FIXME: Put a screenshot at images/cyoa.jpg, write real alt text in aria-label, and delete data-placeholder. -->
+      <div class="plate-img" data-placeholder="images/cyoa.jpg" role="img"
+        aria-label="FIXME — describe the Choose Your Own Adventure screenshot">
+        <span class="photo" style="background-image: url('images/cyoa.jpg')"></span>
+      </div>
+      <div class="caption">
+        <div class="caption-head">
+          <p class="kind">Group project · Group 3</p>
+          <h2>Choose Your Own Adventure</h2>
         </div>
-      </section>
-      <nav id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Projects</h2>
-        <ul>
-          <li><a href="#cyoa">Choose Your Own Adventure</a></li>
-          <li><a href="#recipe">Recipe</a></li>
-          <li><a href="#bc">Business Card</a></li>
-          <li><a href="#imitation">Imitation</a></li>
-          <li><a href="#zen-garden">CSS Zen Garden</a></li>
-        </ul>
-      </nav>
-      <section id="cyoa">
-        <h2>Choose Your Own Adventure</h2>
-        <p>FIXME — Explain how you designed the choices. Add your live project and source links.</p>
-      </section>
-      <section id="recipe">
-        <h2>My Recipe Project</h2>
-        <p>FIXME — Explain your recipe layout and typography. Add your real published page and source repository links here.</p>
-      </section>
-      <section id="bc">
-        <h2>Business Card</h2>
-        <p>FIXME — Describe a layout choice. Add your live project and source links.</p>
-      </section>
-      <section id="imitation">
-        <h2>My Imitation Project</h2>
-        <p>FIXME — Link both your fixed imitation and responsive adaptation. Add your real published page and source repository links here.</p>
-      </section>
-      <section id="zen-garden">
-        <h2>My CSS Zen Garden Project</h2>
-        <p>FIXME — Link your published design and, once available, your shared gallery design URL. Add your real published page and source repository links here.</p>
-      </section>
-      <section id="attribution">
-        <h2>Sources &amp; Attribution</h2>
-        <p><a href="citations.html">Citations and AI acknowledgments</a></p>
-      </section>
-    </main>
-    <script src="scripts/main.js"></script>
-  </body>
+        <div class="caption-body">
+          <p>A branching story built as a group, where the reader's choices decide what happens next.</p>
+          <!-- FIXME: Explain how you designed the choices, one choice you made, and what you learned. -->
+          <p class="todo">FIXME — Explain how you designed the choices.</p>
+          <ul class="links">
+            <li><a href="https://github.com/IACS-26-27/web-design-1-cyoa-group-3">Source on GitHub</a></li>
+            <li class="pending">FIXME — add live project link</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="project" id="recipe">
+      <!-- FIXME: Put a screenshot at images/recipe.jpg, write real alt text in aria-label, and delete data-placeholder. -->
+      <div class="plate-img" data-placeholder="images/recipe.jpg" role="img"
+        aria-label="FIXME — describe the recipe page screenshot">
+        <span class="photo" style="background-image: url('images/recipe.jpg')"></span>
+      </div>
+      <div class="caption">
+        <div class="caption-head">
+          <p class="kind">One-page recipe site · HTML &amp; CSS</p>
+          <h2>My Recipe Project</h2>
+        </div>
+        <div class="caption-body">
+          <p>A one-page recipe site built without flex, grid, or positioning for layout, so the reading experience
+            comes from type: font size, line height, and line length working together.</p>
+          <!-- FIXME: Name your recipe, one typography choice you made, and what you learned. -->
+          <p class="todo">FIXME — Explain your recipe layout and typography.</p>
+          <ul class="links">
+            <li><a href="https://github.com/IACS-26-27/web-design-1-recipe-assignment-carterbilawchuk">Source on
+                GitHub</a></li>
+            <li class="pending">FIXME — add live project link</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="project" id="bc">
+      <!-- FIXME: Put a screenshot at images/business-card.jpg, write real alt text in aria-label, and delete data-placeholder. -->
+      <div class="plate-img" data-placeholder="images/business-card.jpg" role="img"
+        aria-label="FIXME — describe the business card screenshot">
+        <span class="photo" style="background-image: url('images/business-card.jpg')"></span>
+      </div>
+      <div class="caption">
+        <div class="caption-head">
+          <p class="kind">Two cards · box model and flexbox</p>
+          <h2>Business Card</h2>
+        </div>
+        <div class="caption-body">
+          <p>Business cards for an imaginary business, built twice: once laid out with only the box model, and once
+            with flexbox or grid.</p>
+          <!-- FIXME: Name the business, describe a layout choice, and say what you learned. -->
+          <p class="todo">FIXME — Describe a layout choice.</p>
+          <ul class="links">
+            <li><a href="https://github.com/IACS-26-27/web-design-1-business-card-carterbilawchuk">Source on
+                GitHub</a></li>
+            <li class="pending">FIXME — add live project link</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="project" id="imitation">
+      <!-- FIXME: Put a screenshot at images/imitation.jpg, write real alt text in aria-label, and delete data-placeholder. -->
+      <div class="plate-img" data-placeholder="images/imitation.jpg" role="img"
+        aria-label="FIXME — describe the imitation project screenshot">
+        <span class="photo" style="background-image: url('images/imitation.jpg')"></span>
+      </div>
+      <div class="caption">
+        <div class="caption-head">
+          <p class="kind">Fixed and responsive versions</p>
+          <h2>My Imitation Project</h2>
+        </div>
+        <div class="caption-body">
+          <p>A print design recreated in HTML and CSS: a fixed-size version matched to the original, and a responsive
+            adaptation that holds up from desktop width down to tablet and phone.</p>
+          <!-- FIXME: Name the design you imitated, one hard layout element, and what you learned. -->
+          <p class="todo">FIXME — Name the design you imitated and describe the trickiest part.</p>
+          <ul class="links">
+            <li><a href="https://github.com/IACS-26-27/web-design-1-imitation-project-carterbilawchuk">Source on
+                GitHub</a></li>
+            <li class="pending">FIXME — add live link for the fixed imitation</li>
+            <li class="pending">FIXME — add live link for the responsive adaptation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="project" id="zen-garden">
+      <!-- FIXME: Put a screenshot at images/zen-garden.jpg, write real alt text in aria-label, and delete data-placeholder. -->
+      <div class="plate-img" data-placeholder="images/zen-garden.jpg" role="img"
+        aria-label="FIXME — describe the CSS Zen Garden screenshot">
+        <span class="photo" style="background-image: url('images/zen-garden.jpg')"></span>
+      </div>
+      <div class="caption">
+        <div class="caption-head">
+          <p class="kind">One HTML page, a new stylesheet</p>
+          <h2>My CSS Zen Garden Project</h2>
+        </div>
+        <div class="caption-body">
+          <p>A design for the CSS Zen Garden, where the HTML stays fixed and only the CSS changes how the page
+            looks.</p>
+          <!-- FIXME: Describe your design's concept, one choice you made, and what you learned. -->
+          <p class="todo">FIXME — Describe your design concept.</p>
+          <ul class="links">
+            <li><a href="https://github.com/IACS-26-27/web-design-1-css-zen-garden-carterbilawchuk">Source on
+                GitHub</a></li>
+            <li class="pending">FIXME — add live project link</li>
+            <li class="pending">FIXME — add shared gallery design link once it is released</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="attribution">
+      <h2>Sources &amp; Attribution</h2>
+      <p><a href="citations.html">Citations and AI acknowledgments</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <!-- FIXME: Replace with your display name. -->
+    <p>&copy; 2026 Your Display Name</p>
+  </footer>
+  <script src="scripts/main.js"></script>
+</body>
+
 </html>

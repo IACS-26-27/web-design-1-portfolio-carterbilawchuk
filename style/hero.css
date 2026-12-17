@@ -1,48 +1,365 @@
-.hero h1 {
-  margin-block-start: 0;
-  margin-block-end: 0;
-}
+/* Hero: a large, grainy, grayscale photograph with white type.
+   Sticky, so the white page slides up over it like a curtain.
+   Drop your photo in as images/hero.jpg. Until then, the gray
+   placeholder below shows.
+
+   The cinematic intro and scroll effects at the bottom only apply when
+   <html> has the "motion" class (set by a tiny script in index.html, and
+   never for visitors who prefer reduced motion). */
+
 .hero {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 28rem;
   box-sizing: border-box;
-  /* Full screen hero section */
-  width: 100%;
-  min-height: 100dvh;
-  background: #0033a0;
-  color: white;
-  font-family: Futura;
-  font-weight: bold;
-  font-size: 30px;
-  text-align: center;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 5vw, 4rem) var(--gutter, 1.25rem) clamp(2.5rem, 8vw, 5rem);
+  color: #fff;
+  /* Placeholder, visible until a photo loads */
+  background:
+    radial-gradient(ellipse at 70% 20%, #7c7c7c, #3c3c3c 55%, #1b1b1b);
 }
+
+/* The photograph itself, forced to grayscale */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(1) contrast(1.12) brightness(0.8);
+}
+
+/* Film grain */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: var(--grain);
+  background-size: 240px 240px;
+  mix-blend-mode: overlay;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Soft scrim so the title stays readable on any photo */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 65%);
+  pointer-events: none;
+}
+
+.hero .eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #b8c6d3;
+  /* muted blue, lightened for the dark photo */
+}
+
+.hero h1 {
+  margin: 0;
+  max-width: 12em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
 .hero a {
-  color: white;
-  text-decoration: underline;
-  text-decoration-color: #c6093b;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.9rem 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* A little "activation" to demonstrate JS is working in the template */
-.hero {
-  transition: background 0.5s;
-}
-.hero.active {
-  background: #c6093b;
-}
-.hero.active a {
-  color: white;
-  text-decoration-color: #0033a0;
+.hero a::after {
+  content: "\2193";
 }
 
-@media (max-width: 800px) {
-  .hero {
-    font-size: 45px;
+.hero a:hover {
+  background-color: #fff;
+  color: #151515;
+}
+
+/* ================= Motion ================= */
+
+/* Layers added by scripts/main.js (they do not exist without JavaScript) */
+.hero-veil,
+.hero-curtain,
+.lb {
+  position: absolute;
+  background: #000;
+  pointer-events: none;
+}
+
+.hero-veil {
+  /* fades the hero to black as the page scrolls over it */
+  inset: 0;
+  z-index: 1;
+  opacity: calc(var(--p, 0) * 0.85);
+}
+
+.lb {
+  /* letterbox bars */
+  left: 0;
+  right: 0;
+  height: 14dvh;
+  z-index: 3;
+  transition: transform 1.8s cubic-bezier(0.77, 0, 0.18, 1) 1.1s;
+}
+
+.lb-top {
+  top: 0;
+}
+
+.lb-bottom {
+  bottom: 0;
+}
+
+.hero-curtain {
+  /* opening fade from black */
+  inset: 0;
+  z-index: 4;
+  transition: opacity 2s ease 0.2s;
+}
+
+.scroll-cue {
+  position: absolute;
+  right: var(--gutter, 1.25rem);
+  bottom: clamp(2.5rem, 8vw, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease 4s;
+}
+
+.scroll-cue::after {
+  content: "";
+  width: 1px;
+  height: 4rem;
+  background: currentColor;
+  transform-origin: top;
+  animation: cue-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.hero.go .scroll-cue {
+  opacity: 1;
+}
+
+@keyframes cue-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
   }
 }
 
-@media (min-width: 801px) {
-  .hero {
-    font-size: 75px;
+/* Slow push-in on the photograph, then a long drift */
+.motion .hero-photo {
+  opacity: 0;
+  /* scroll-linked parallax, using the separate translate/scale properties */
+  translate: 0 calc(var(--p, 0) * 5vh);
+  scale: calc(1 + var(--p, 0) * 0.08);
+}
+
+.motion .hero.go .hero-photo {
+  animation:
+    photo-in 3.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both,
+    photo-drift 28s ease-in-out 3.5s infinite alternate;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
-.hero h1 { font-size: clamp(2rem, 9vw, 5rem); overflow-wrap: anywhere; }
-.hero { padding: 2rem 1rem; }
+@keyframes photo-drift {
+  from {
+    transform: scale(1.12) translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: scale(1.22) translate3d(-2%, -1.5%, 0);
+  }
+}
+
+/* Grain "boils" like real film stock */
+.motion .hero::before {
+  inset: -20%;
+  animation: grain-boil 0.9s steps(1) infinite;
+}
+
+@keyframes grain-boil {
+  0% {
+    translate: 0 0;
+  }
+
+  20% {
+    translate: -3% 2%;
+  }
+
+  40% {
+    translate: 2% -3%;
+  }
+
+  60% {
+    translate: -2% -1%;
+  }
+
+  80% {
+    translate: 3% 3%;
+  }
+}
+
+/* Title: each word rises out of a mask */
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0 0.04em 0.14em;
+  margin: 0 -0.04em -0.14em;
+}
+
+.w>span {
+  display: inline-block;
+}
+
+.motion .hero .w>span {
+  transform: translateY(112%);
+}
+
+.motion .hero.go .w>span {
+  transform: none;
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1) calc(2.1s + var(--i, 0) * 0.14s);
+}
+
+.motion .hero .eyebrow,
+.motion .hero a {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+.motion .hero.go .eyebrow {
+  opacity: 1;
+  transform: none;
+  transition: opacity 1.4s ease 1.9s, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.9s;
+}
+
+.motion .hero.go a {
+  opacity: 1;
+  transform: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    opacity 1.4s ease 3.1s,
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 3.1s;
+}
+
+/* Letterbox bars and the black curtain open once the page is ready */
+.hero.go .lb-top {
+  transform: translateY(-100%);
+}
+
+.hero.go .lb-bottom {
+  transform: translateY(100%);
+}
+
+.hero.go .hero-curtain {
+  opacity: 0;
+}
+
+/* Text drifts upward at different speeds as you scroll away */
+.motion .hero .eyebrow {
+  translate: 0 calc(var(--p, 0) * -16vh);
+}
+
+.motion .hero h1 {
+  translate: 0 calc(var(--p, 0) * -10vh);
+}
+
+.motion .hero a {
+  translate: 0 calc(var(--p, 0) * -7vh);
+}
+
+/* Once the hero is scrolled out of sight, stop animating it */
+.hero.paused::before,
+.hero.paused .hero-photo,
+.hero.paused .scroll-cue::after {
+  animation-play-state: paused;
+}
+
+/* Page opened already scrolled down (reload, deep link): skip the intro */
+.hero.done .hero-curtain,
+.hero.done .lb {
+  display: none;
+}
+
+.motion .hero.done .hero-photo {
+  opacity: 1;
+  animation: photo-drift 28s ease-in-out infinite alternate;
+}
+
+.motion .hero.done .w>span,
+.motion .hero.done .eyebrow,
+.motion .hero.done a {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.hero.done .scroll-cue {
+  opacity: 1;
+  transition: none;
+}
