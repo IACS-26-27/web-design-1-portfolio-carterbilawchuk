@@ -1,40 +1,82 @@
-.hero h1 {
-  margin-block-start: 0;
-  margin-block-end: 0;
+@import url('https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
+
+/* .sometype-mono-<uniquifier> {
+  font-family: "Sometype Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
 }
+
+.dm-sans-<uniquifier> {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+.averia-serif-libre-regular {
+  font-family: "Averia Serif Libre", serif;
+  font-weight: 400;
+  font-style: normal;
+} */
 
 .hero {
   box-sizing: border-box;
-  /* Full screen hero section */
+
+  padding: 48px;
+
   width: 100%;
   min-height: 100dvh;
-  background: #0033a0;
+  background: #0B1215;
   color: white;
-  font-family: Futura;
-  font-weight: bold;
-  font-size: 30px;
-  text-align: center;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: end;
+  gap: 48px;
 }
+
+.hero h1 {
+  margin: 0px;
+  padding: 0.1em;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 70px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1em;
+  letter-spacing: -0.05em;
+  border: 5px solid white;
+}
+
+
 
 .hero a {
   color: white;
-  text-decoration: underline;
-  text-decoration-color: #c6093b;
+  text-decoration: none;
+
+  font-family: "Sometype Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 32px;
+  letter-spacing: 0.1em;
 }
 
-/* A little "activation" to demonstrate JS is working in the template */
-.hero {
-  transition: background 0.5s;
+.hero a::after {
+  content: " \2193";
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 1.1em;
 }
 
-.hero.active {
-  background: #c6093b;
-}
-
-.hero.active a {
-  color: white;
-  text-decoration-color: #0033a0;
-}
+/* .hero h1::after {
+  content: "\00B0";
+  display: inline-block;
+  margin-left: 0px;
+  font-size: 1.1em;
+} */
 
 @media (max-width: 800px) {
   .hero {
@@ -46,13 +88,4 @@
   .hero {
     font-size: 75px;
   }
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 9vw, 5rem);
-  overflow-wrap: anywhere;
-}
-
-.hero {
-  padding: 2rem 1rem;
 }
