@@ -1,56 +1,173 @@
 @import url('https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Sometype+Mono:ital,wght@0,400..700;1,400..700&display=swap');
 
+/* .sometype-mono-<uniquifier> {
+  font-family: "Sometype Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+.dm-sans-<uniquifier> {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+.averia-serif-libre-regular {
+  font-family: "Averia Serif Libre", serif;
+  font-weight: 400;
+  font-style: normal;
+} */
+
+
 html {
-  /* Make #id links scroll smoothly */
   scroll-behavior: smooth;
 }
 
+:root {
+  scrollbar-color: #5555 #0B1215;
+  scrollbar-width: thin;
+
+  --ink: #0B1215;
+  --blue: #507dbc;
+  --blue2: #a1c6ea;
+  --blue3: #bbd1ea;
+  --grey: #E3EAEB;
+}
+
 body {
-  /* Change to something you like, but please do customize the font! */
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  line-height: 1.4;
-  /* reset default margins */
+  font-family: "DM Sans", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-  /* Customize colors! */
-  background: #f0f0f0;
-  color: #333;
+  background: var(--grey);
+  color: var(--ink);
+}
+
+main {
+  min-height: 100dvh;
+  max-width: 66%;
+  min-width: 600px;
+  line-height: 1.8;
+  font-size: 18px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0px;
+  padding: 0.1em;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 70px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1em;
+  letter-spacing: -0.05em;
+  border: 5px solid currentColor;
+}
+
+.black-header {
+  margin: 0px;
+  padding: 0.1em;
+
+  color: var(--grey);
+  background-color: var(--ink);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 70px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1em;
+  letter-spacing: -0.05em;
+  border: 5px solid var(--ink);
+}
+
+
+
+a {
+  text-decoration: none;
+
+  font-family: "Sometype Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  /* 
+  background: var(--ink); */
+  color: var(--ink);
+}
+
+a::after {
+  content: " \2192";
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 1.1em;
+}
+
+section {
+  background-color: white;
+  padding: 16px;
+  border-left: 5px solid currentColor;
+  border-right: 5px solid currentColor;
+  /* margin: -5px; */
+}
+
+.end-section {
+  background-color: white;
+  padding: 16px;
+  border-left: 5px solid currentColor;
+  border-right: 5px solid currentColor;
+  border-bottom: 5px solid currentColor;
+  margin-bottom: 16px;
+}
+
+nav {
+  background-color: white;
+  padding: 16px;
+  border-left: 5px solid currentColor;
+  border-right: 5px solid currentColor;
+  /* margin: -5px; */
 }
 
 h2 {
-  color: #0033a0;
-  text-decoration: underline;
-  text-decoration-color: #c6093b;
-  margin-bottom: 8px;
+  margin: 0px;
+  padding: 0.1em;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1em;
+  letter-spacing: -0.05em;
+  /* border: 5px solid currentColor; */
 }
 
 p {
-  margin-top: 0;
+  margin: 0px;
+  padding: 0.1em;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1em;
+  letter-spacing: -0.05em;
+  /* border: 5px solid currentColor; */
 }
 
-main {
-  /* Make sure our content can scroll the hero away */
-  min-height: 100dvh;
-  max-width: 35em;
-  /* choose a width for text */
-  line-height: 1.8;
-  /* choose a line spacing */
-  font-size: 18px;
-  /* choose a font size */
-  margin: 0 auto;
-  /* center the content */
-}
 
-main {
-  padding: 1rem;
-  overflow-wrap: anywhere;
-}
 
-a:focus-visible {
-  outline: 3px solid #b54708;
-  outline-offset: 4px;
-}
+
+
+
+
+
+
 
 @media (prefers-reduced-motion: reduce) {
   html {

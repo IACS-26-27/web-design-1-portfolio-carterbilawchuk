@@ -20,6 +20,15 @@
   font-style: normal;
 } */
 
+:root {
+
+  --ink: #0B1215;
+  --blue: #507dbc;
+  --blue2: #a1c6ea;
+  --blue3: #bbd1ea;
+  --grey: #E3EAEB;
+}
+
 .hero {
   box-sizing: border-box;
 
@@ -27,8 +36,8 @@
 
   width: 100%;
   min-height: 100dvh;
-  background: #0B1215;
-  color: white;
+  background: var(--ink);
+  color: var(--grey);
 
   display: flex;
   flex-direction: row;
@@ -47,13 +56,12 @@
   font-style: normal;
   line-height: 1em;
   letter-spacing: -0.05em;
-  border: 5px solid white;
+  border: 5px solid currentColor;
 }
 
 
 
 .hero a {
-  color: white;
   text-decoration: none;
 
   font-family: "Sometype Mono", monospace;
@@ -62,6 +70,9 @@
   font-style: normal;
   font-size: 32px;
   letter-spacing: 0.1em;
+
+  background: var(--ink);
+  color: var(--grey);
 }
 
 .hero a::after {
